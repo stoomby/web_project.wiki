@@ -3,7 +3,7 @@ Our website was built with PHP and MYSQL and used ajax technology, html, javascr
 Originally design by separating the fixed variable parts.
 The page follows the following design
 
-![](https://goo.gl/photos/3rKh9X7z6YsX5RW58)
+![Page setup](https://goo.gl/photos/3rKh9X7z6YsX5RW58)
 
 So every page starts with the following  includes:
 include ("up.php");
