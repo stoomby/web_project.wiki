@@ -104,3 +104,50 @@ So the file up.php is below and shown bevause it is the most important file of o
     <a href='index.php'><img src="logo.jpg" width=100% ></a>
     </div>
 
+## The database
+
+Our database consists of four tables.
+The table of users (USERS), a table of categories (KATIGORIES) the references table (ANAFORES) and the table of photographs (PHOTOGRAFIES).
+
+
+    CREATE TABLE IF NOT EXISTS `users` (
+      `email` varchar(100) NOT NULL,
+      `password` varchar(100) NOT NULL,
+      `onoma` varchar(200) NOT NULL,
+      `phone` varchar(50) NOT NULL,
+      `user_type` varchar(100) NOT NULL,
+      PRIMARY KEY (`email`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+Στον τύπο user_type βάζουμε admin ή user ανάλογα με το τι είναι ο χρήστης δηλαδή αν είναι διαχειριστής ή εγγεγραμμένος χρήστης.
+Τον πίνακα των κατηγοριών τον συμπληρώνει μόνο ο διαχειριστής και δίνει απλά κατηγορίες που πρέπει να είναι μοναδικές. Ο πίνακας των κατηγοριών έχει μόνο ένα πεδίο κειμένου. Η εντολή δημιουργίας του είναι η παρακάτω:
+
+    CREATE TABLE IF NOT EXISTS `katigories` (
+      `onoma_kat` varchar(100) NOT NULL,
+      PRIMARY KEY (`onoma_kat`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+Ο πίνακας αναφορών είναι όπως και στο διάγραμμα ER και η εντολή δημιουργίας του είναι η παρακάτω:
+
+    CREATE TABLE IF NOT EXISTS `anafores` (
+       `id` int(11) NOT NULL AUTO_INCREMENT,
+       `x` double(10,10) NOT NULL,
+       `y` double(10,10) NOT NULL,
+       `lythike` int(1) NOT NULL,
+       `perigrafi` varchar(3000) NOT NULL,
+       `lysi` varchar(3000) NOT NULL,
+       `hmer_katag` date NOT NULL,
+       `hmer_lysi` date NOT NULL,
+       `emai_user` varchar(100) NOT NULL,
+       `email_admin` varchar(100) NOT NULL,
+       `onoma_kat` varchar(100) NOT NULL,
+       PRIMARY KEY (`id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+
+Επίσης ο πίνακας των φωτογραφιών είναι ο παρακάτω:
+
+    CREATE TABLE IF NOT EXISTS `photografies` (
+      `onoma_arxeiou` varchar(100) NOT NULL,
+      `id_anaforas` int(11) NOT NULL,
+      PRIMARY KEY (`onoma_arxeiou`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
