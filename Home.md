@@ -119,15 +119,15 @@ The table of users (USERS), a table of categories (KATIGORIES) the references ta
       PRIMARY KEY (`email`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-Στον τύπο user_type βάζουμε admin ή user ανάλογα με το τι είναι ο χρήστης δηλαδή αν είναι διαχειριστής ή εγγεγραμμένος χρήστης.
-Τον πίνακα των κατηγοριών τον συμπληρώνει μόνο ο διαχειριστής και δίνει απλά κατηγορίες που πρέπει να είναι μοναδικές. Ο πίνακας των κατηγοριών έχει μόνο ένα πεδίο κειμένου. Η εντολή δημιουργίας του είναι η παρακάτω:
+In user_type use admin or user depending on the type of user each time.
+The categories table can be used/edited only by the administrator:
 
     CREATE TABLE IF NOT EXISTS `katigories` (
       `onoma_kat` varchar(100) NOT NULL,
       PRIMARY KEY (`onoma_kat`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-Ο πίνακας αναφορών είναι όπως και στο διάγραμμα ER και η εντολή δημιουργίας του είναι η παρακάτω:
+The table of references:
 
     CREATE TABLE IF NOT EXISTS `anafores` (
        `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -144,7 +144,7 @@ The table of users (USERS), a table of categories (KATIGORIES) the references ta
        PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
 
-Επίσης ο πίνακας των φωτογραφιών είναι ο παρακάτω:
+The table of photos:
 
     CREATE TABLE IF NOT EXISTS `photografies` (
       `onoma_arxeiou` varchar(100) NOT NULL,
