@@ -20,7 +20,7 @@ The up is the most essential part because there the login to the page and determ
 So the file up.php is below and shown bevause it is the most important file of our application.
 
 `<?php
-session_start();
+`session_start();
 ?>
 <html>
 <header>
